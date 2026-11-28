@@ -23,12 +23,13 @@ The ZIP contains:
 
 - `.well-known/security.txt`
 - `bimi.svg`
+- `stalwart-app.json` for Stalwart 1.0 Application bundle compatibility
 - `bimi-record.txt` with the DNS TXT record to publish
 
-The BIMI record points to
-`https://default._bimi.<your-domain>/.well-known/bimi.svg`; serve the SVG at
-that URL. Serve `security.txt` at `https://<your-domain>/.well-known/security.txt`.
-The generated security contact and URLs use the domain in `site.json`. The
+The BIMI record points to the generated public `bimi.svg` URL. Serve
+`security.txt` at the generated `/.well-known/security.txt` URL. The app ID is
+derived from the configured domain; set `stalwart_app_version` in `site.json`
+and bump it when publishing an updated Stalwart application bundle. The
 `Expires` date is set to one year after each build.
 
 ## GitHub Actions

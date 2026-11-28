@@ -1,4 +1,5 @@
 {
   "domain": "mingram.net",
-  "security_contact": "mailto:security@mingram.net"
+  "security_contact": "mailto:security@mingram.net",
+  "stalwart_app_version": "1.0.0"
 }

@@ -33,6 +33,11 @@ def main():
         domain,
     ):
         fail("site.json domain must be a hostname such as example.com")
+    app_version = config.get("stalwart_app_version", "1.0.0")
+    if not isinstance(app_version, str) or not re.fullmatch(
+        r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", app_version
+    ):
+        fail("stalwart_app_version must be a semantic version such as 1.0.0")
     if not isinstance(contact, str) or any(char.isspace() for char in contact):
         fail("security_contact must be a mailto: or https: URL")
     parsed_contact = urlparse(contact)
@@ -89,6 +94,13 @@ def main():
     well_known.mkdir(parents=True)
     (well_known / "security.txt").write_text(security_txt, encoding="utf-8")
     shutil.copyfile(logo_path, DIST / "bimi.svg")
+    app_manifest = {
+        "id": f"static-resources-{domain.lower().replace('.', '-')}",
+        "version": app_version,
+    }
+    (DIST / "stalwart-app.json").write_text(
+        json.dumps(app_manifest, indent=2) + "\n", encoding="utf-8"
+    )
     (DIST / "bimi-record.txt").write_text(
         f"v=BIMI1; l={bimi_url};\n", encoding="utf-8"
     )
@@ -118,6 +130,7 @@ def main():
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
         bundle.write(well_known / "security.txt", ".well-known/security.txt")
         bundle.write(DIST / "bimi.svg", "bimi.svg")
+        bundle.write(DIST / "stalwart-app.json", "stalwart-app.json")
         bundle.write(DIST / "bimi-record.txt", "bimi-record.txt")
     print(f"Built {archive.relative_to(ROOT)}")
 
