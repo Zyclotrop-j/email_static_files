@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import os
 import re
 import shutil
 import zipfile
@@ -49,6 +50,16 @@ def main():
     if not (valid_mailto or valid_https):
         fail("security_contact must be a mailto: address or absolute https: URL")
 
+    public_base_url = os.environ.get("PUBLIC_BASE_URL", f"https://{domain}").rstrip("/")
+    parsed_base_url = urlparse(public_base_url)
+    if (
+        parsed_base_url.scheme != "https"
+        or not parsed_base_url.netloc
+        or parsed_base_url.query
+        or parsed_base_url.fragment
+    ):
+        fail("PUBLIC_BASE_URL must be an absolute https: URL without query or fragment")
+
     logo_path = ROOT / "src" / "bimi.svg"
     try:
         svg_root = ET.parse(logo_path).getroot()
@@ -68,9 +79,9 @@ def main():
     security_txt = (
         f"Contact: {contact}\n"
         f"Expires: {expires}\n"
-        f"Canonical: https://{domain}/.well-known/security.txt\n"
+        f"Canonical: {public_base_url}/.well-known/security.txt\n"
     )
-    bimi_url = f"https://default._bimi.{domain}/.well-known/bimi.svg"
+    bimi_url = f"{public_base_url}/bimi.svg"
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -80,6 +91,27 @@ def main():
     shutil.copyfile(logo_path, DIST / "bimi.svg")
     (DIST / "bimi-record.txt").write_text(
         f"v=BIMI1; l={bimi_url};\n", encoding="utf-8"
+    )
+    (DIST / "index.html").write_text(
+        """<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stalwart static resources</title>
+  </head>
+  <body>
+    <h1>Stalwart static resources</h1>
+    <ul>
+      <li><a href=".well-known/security.txt">security.txt</a></li>
+      <li><a href="bimi.svg">BIMI SVG</a></li>
+      <li><a href="bimi-record.txt">BIMI DNS record</a></li>
+      <li><a href="stalwart-static-resources.zip">ZIP bundle</a></li>
+    </ul>
+  </body>
+</html>
+""",
+        encoding="utf-8",
     )
 
     archive = DIST / "stalwart-static-resources.zip"

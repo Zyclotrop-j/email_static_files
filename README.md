@@ -33,5 +33,18 @@ The generated security contact and URLs use the domain in `site.json`. The
 
 ## GitHub Actions
 
-Push to `main` or run **Build static resources** from the Actions tab. Download
-the `stalwart-static-resources` artifact from the completed workflow run.
+In the repository's **Settings → Pages**, set the source to **GitHub Actions**.
+Push to the default branch or run **Build static resources** from the Actions
+tab. The workflow publishes `dist/` to GitHub Pages; its public URL appears in
+the workflow summary.
+
+Use the hosted files directly, without downloading the ZIP:
+
+- `/.well-known/security.txt`
+- `/bimi.svg`
+- `/bimi-record.txt`
+- `/stalwart-static-resources.zip` (optional bundle)
+
+The generated security.txt and BIMI DNS record use the Pages URL, including the
+repository path for project sites. For local builds, those URLs default to the
+domain in `site.json`.
