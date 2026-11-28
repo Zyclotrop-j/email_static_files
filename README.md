@@ -21,9 +21,10 @@ python3 scripts/build.py
 The output is written to `dist/` and `dist/stalwart-static-resources.zip`.
 The ZIP contains:
 
+- `index.html` (required at the root of a Stalwart Application bundle)
+- `stalwart-app.json` (the root manifest required by Stalwart 1.0+)
 - `.well-known/security.txt`
 - `bimi.svg`
-- `stalwart-app.json` for Stalwart 1.0 Application bundle compatibility
 - `bimi-record.txt` with the DNS TXT record to publish
 
 The BIMI record points to the generated public `bimi.svg` URL. Serve

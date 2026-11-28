@@ -117,6 +117,7 @@ def main():
     <ul>
       <li><a href=".well-known/security.txt">security.txt</a></li>
       <li><a href="bimi.svg">BIMI SVG</a></li>
+      <li><a href="stalwart-app.json">Stalwart application manifest</a></li>
       <li><a href="bimi-record.txt">BIMI DNS record</a></li>
       <li><a href="stalwart-static-resources.zip">ZIP bundle</a></li>
     </ul>
@@ -128,6 +129,7 @@ def main():
 
     archive = DIST / "stalwart-static-resources.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
+        bundle.write(DIST / "index.html", "index.html")
         bundle.write(well_known / "security.txt", ".well-known/security.txt")
         bundle.write(DIST / "bimi.svg", "bimi.svg")
         bundle.write(DIST / "stalwart-app.json", "stalwart-app.json")
