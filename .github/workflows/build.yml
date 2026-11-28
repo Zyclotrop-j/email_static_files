@@ -34,4 +34,8 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
       - name: Show public URL
-        run: echo "Published to ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          echo "Published to ${PAGES_URL}" >> "$GITHUB_STEP_SUMMARY"
+          echo "[ZIP bundle](${PAGES_URL%/}/stalwart-static-resources.zip)" >> "$GITHUB_STEP_SUMMARY"

@@ -45,6 +45,10 @@ Use the hosted files directly, without downloading the ZIP:
 - `/bimi-record.txt`
 - `/stalwart-static-resources.zip` (optional bundle)
 
+For this repository, the ZIP's stable URL is
+<https://zyclotrop-j.github.io/email_static_files/stalwart-static-resources.zip>.
+The workflow summary also shows the exact URL after deployment.
+
 The generated security.txt and BIMI DNS record use the Pages URL, including the
 repository path for project sites. For local builds, those URLs default to the
 domain in `site.json`.
