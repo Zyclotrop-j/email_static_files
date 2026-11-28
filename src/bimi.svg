@@ -1,6 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 100 100">
-  <title>Replace with your organization's logo</title>
-  <path fill="#174ea6" d="M50 4 94 29v42L50 96 6 71V29z"/>
-  <path fill="#fff" d="M50 23 73 36v28L50 77 27 64V36zm0 10L36 41v18l14 8 14-8V41z"/>
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg" viewBox="-105 -105 800 800" width="800" height="800">
+  <title>W3</title>
+  <desc>W3 Brand Logo</desc>
+  <rect x="-105" y="-105" width="800" height="800" fill="#ffffff" />
+  <g stroke="#7B52C7" stroke-width="20" fill="none" stroke-linecap="square">
+    <polyline points="54,475 54,44 385,44" />
+    <polyline points="145,556 546,556 546,255" />
+  </g>
+  <g stroke="#7B52C7" stroke-width="11" fill="#ffffff">
+    <circle cx="403" cy="44" r="24" />
+    <circle cx="54" cy="493" r="24" />
+    <circle cx="127" cy="556" r="24" />
+    <circle cx="546" cy="237" r="24" />
+  </g>
+  <path d="M 136,165 L 173,165 L 222,387 L 285,165 L 323,165 L 385,387 L 434,165 L 470,165 L 403,465 L 368,465 L 304,242 L 240,465 L 204,465 Z" fill="#000000" />
+  <path d="M 465,78 C 465,52 484,36 512,36 C 538,36 555,50 555,72 C 555,89 544,101 528,105 C 547,109 560,123 560,143 C 560,169 540,186 511,186 C 481,186 462,169 461,144 L 481,144 C 482,159 493,169 511,169 C 529,169 540,159 540,143 C 540,126 528,116 507,116 L 496,116 L 496,99 L 506,99 C 524,99 535,90 535,74 C 535,60 525,52 511,52 C 495,52 485,61 484,78 Z" fill="#FDB813" />
+
 </svg>
