@@ -104,32 +104,17 @@ def main():
     (DIST / "bimi-record.txt").write_text(
         f"v=BIMI1; l={bimi_url};\n", encoding="utf-8"
     )
-    (DIST / "index.html").write_text(
-        """<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Stalwart static resources</title>
-  </head>
-  <body>
-    <h1>Stalwart static resources</h1>
-    <ul>
-      <li><a href=".well-known/security.txt">security.txt</a></li>
-      <li><a href="bimi.svg">BIMI SVG</a></li>
-      <li><a href="stalwart-app.json">Stalwart application manifest</a></li>
-      <li><a href="bimi-record.txt">BIMI DNS record</a></li>
-      <li><a href="stalwart-static-resources.zip">ZIP bundle</a></li>
-    </ul>
-  </body>
-</html>
-""",
-        encoding="utf-8",
-    )
+    shutil.copyfile(ROOT / "src" / "index.html", DIST / "index.html")
+    shutil.copyfile(ROOT / "src" / "contact.html", DIST / "contact.html")
+    shutil.copyfile(ROOT / "src" / "contact.css", DIST / "contact.css")
+    shutil.copyfile(ROOT / "src" / "contact.js", DIST / "contact.js")
 
     archive = DIST / "stalwart-static-resources.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
         bundle.write(DIST / "index.html", "index.html")
+        bundle.write(DIST / "contact.html", "contact.html")
+        bundle.write(DIST / "contact.css", "contact.css")
+        bundle.write(DIST / "contact.js", "contact.js")
         bundle.write(well_known / "security.txt", ".well-known/security.txt")
         bundle.write(DIST / "bimi.svg", "bimi.svg")
         bundle.write(DIST / "stalwart-app.json", "stalwart-app.json")

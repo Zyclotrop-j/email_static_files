@@ -19,9 +19,12 @@ python3 scripts/build.py
 ```
 
 The output is written to `dist/` and `dist/stalwart-static-resources.zip`.
+The HTML pages are maintained in `src/` and copied into the generated site.
 The ZIP contains:
 
 - `index.html` (required at the root of a Stalwart Application bundle)
+- `contact.html` (contact form page)
+- `contact.css` and `contact.js` (same-origin contact form assets)
 - `stalwart-app.json` (the root manifest required by Stalwart 1.0+)
 - `.well-known/security.txt`
 - `bimi.svg`
@@ -42,6 +45,7 @@ the workflow summary.
 
 Use the hosted files directly, without downloading the ZIP:
 
+- `/contact.html` (contact form)
 - `/.well-known/security.txt`
 - `/bimi.svg`
 - `/bimi-record.txt`
@@ -50,6 +54,13 @@ Use the hosted files directly, without downloading the ZIP:
 For this repository, the ZIP's stable URL is
 <https://zyclotrop-j.github.io/email_static_files/stalwart-static-resources.zip>.
 The workflow summary also shows the exact URL after deployment.
+
+The contact form submits URL-encoded fields to the domain-root `/form` endpoint
+and expects a JSON response with `data.success` set to `true`. Configure that
+endpoint on the hosting domain; a static GitHub Pages deployment does not
+provide a form handler. Its CSP permits only same-origin scripts, styles,
+connections, and form submissions. If setting an HTTP CSP header, allow
+`'self'` in `script-src`, `style-src`, `connect-src`, and `form-action`.
 
 The generated security.txt and BIMI DNS record use the Pages URL, including the
 repository path for project sites. For local builds, those URLs default to the
