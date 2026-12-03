@@ -3,17 +3,37 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Stalwart static resources</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+    <title>Contact</title>
+    <link rel="stylesheet" href="contact.css">
+    <script src="contact.js" defer></script>
   </head>
   <body>
-    <h1>Stalwart static resources</h1>
-    <ul>
-      <li><a href=".well-known/security.txt">security.txt</a></li>
-      <li><a href="bimi.svg">BIMI SVG</a></li>
-      <li><a href="stalwart-app.json">Stalwart application manifest</a></li>
-      <li><a href="bimi-record.txt">BIMI DNS record</a></li>
-      <li><a href="stalwart-static-resources.zip">ZIP bundle</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
+    <main>
+      <h1>Contact</h1>
+      <form id="contact-form" action="/form" method="post">
+        <label>Name <input type="text" name="name" autocomplete="name"></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Subject <input type="text" name="subject"></label>
+        <label>Message <textarea name="message"></textarea></label>
+        <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Send</button>
+      </form>
+      <p id="form-status" role="status" aria-live="polite"></p>
+      <section aria-labelledby="imprint-heading">
+        <h2 id="imprint-heading">Imprint</h2>
+        <dl>
+          <dt>Owner</dt>
+          <dd id="owner-name" aria-live="polite" hidden></dd>
+          <dt>Authorised representative</dt>
+          <dd id="representative-name" hidden></dd>
+          <dt>Location</dt>
+          <dd id="location" hidden></dd>
+          <dt>Contact</dt>
+          <dd id="contact-details" hidden></dd>
+        </dl>
+        <button id="reveal-owner" type="button" aria-controls="owner-name representative-name location contact-details" aria-expanded="false">Show owner and contact information</button>
+      </section>
+    </main>
   </body>
 </html>
