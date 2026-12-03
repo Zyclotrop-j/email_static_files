@@ -1,6 +1,47 @@
 const form = document.querySelector("form");
 const status = document.querySelector("#form-status");
 const submit = form.querySelector('button[type="submit"]');
+const ownerName = document.querySelector("#owner-name");
+const representativeName = document.querySelector("#representative-name");
+const locationDetails = document.querySelector("#location");
+const contactDetails = document.querySelector("#contact-details");
+const revealOwnerButton = document.querySelector("#reveal-owner");
+// Weak obfusication - all not secret, but keeps basic spammers and data harwesters out
+const encodedOwnerName = "SmFubmV"+String.fromCharCode(122)+"IE1pbmdyYW0=";
+const encodedEmailAddress = "Y29udGF"+"jdEBqYW5u"+String.fromCharCode(122).toUpperCase()+"XMub"+"WluZ3JhbS5uZXQ=";
+const encodedLocation = String.fromCharCode(81)+"UNULCBB"+"dXN0cmFsaWE=";
+
+function revealOwner() {
+  if (!ownerName.hidden) {
+    return;
+  }
+
+  const name = atob(encodedOwnerName);
+  const email = atob(encodedEmailAddress);
+  ownerName.textContent = `${name} (private individual)`;
+  ownerName.hidden = false;
+  representativeName.textContent = name;
+  representativeName.hidden = false;
+  locationDetails.textContent = atob(encodedLocation);
+  locationDetails.hidden = false;
+
+  const emailLink = document.createElement("a");
+  emailLink.href = `mailto:${email}`;
+  emailLink.textContent = email;
+  const formLink = document.createElement("a");
+  formLink.href = "#contact-form";
+  formLink.textContent = "Contact form";
+  contactDetails.append(emailLink, document.createTextNode(" · "), formLink);
+  contactDetails.hidden = false;
+
+  revealOwnerButton.textContent = "Owner and contact information shown";
+  revealOwnerButton.disabled = true;
+  revealOwnerButton.setAttribute("aria-expanded", "true");
+}
+
+revealOwnerButton.addEventListener("click", revealOwner);
+document.addEventListener("pointermove", revealOwner, { once: true });
+window.setTimeout(revealOwner, 2500);
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -27,6 +68,7 @@ form.addEventListener("submit", async (event) => {
       throw new Error("The message could not be sent. Please try again.");
     }
     form.reset();
+    form.hidden = true;
     status.textContent = "Thanks for your message. It has been sent.";
   } catch (error) {
     status.textContent = error instanceof TypeError

@@ -23,7 +23,7 @@ The HTML pages are maintained in `src/` and copied into the generated site.
 The ZIP contains:
 
 - `index.html` (required at the root of a Stalwart Application bundle)
-- `contact.html` (contact form page)
+- `contact.html` (contact form and Imprint)
 - `contact.css` and `contact.js` (same-origin contact form assets)
 - `stalwart-app.json` (the root manifest required by Stalwart 1.0+)
 - `.well-known/security.txt`
@@ -45,7 +45,7 @@ the workflow summary.
 
 Use the hosted files directly, without downloading the ZIP:
 
-- `/contact.html` (contact form)
+- `/contact.html` (contact form and Imprint)
 - `/.well-known/security.txt`
 - `/bimi.svg`
 - `/bimi-record.txt`

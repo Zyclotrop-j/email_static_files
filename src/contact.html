@@ -11,7 +11,7 @@
   <body>
     <main>
       <h1>Contact</h1>
-      <form action="/form" method="post">
+      <form id="contact-form" action="/form" method="post">
         <label>Name <input type="text" name="name" autocomplete="name"></label>
         <label>Email <input type="email" name="email" autocomplete="email" required></label>
         <label>Subject <input type="text" name="subject"></label>
@@ -20,6 +20,20 @@
         <button type="submit">Send</button>
       </form>
       <p id="form-status" role="status" aria-live="polite"></p>
+      <section aria-labelledby="imprint-heading">
+        <h2 id="imprint-heading">Imprint</h2>
+        <dl>
+          <dt>Owner and legal form</dt>
+          <dd id="owner-name" aria-live="polite" hidden></dd>
+          <dt>Authorised representative</dt>
+          <dd id="representative-name" hidden></dd>
+          <dt>Location</dt>
+          <dd id="location" hidden></dd>
+          <dt>Contact</dt>
+          <dd id="contact-details" hidden></dd>
+        </dl>
+        <button id="reveal-owner" type="button" aria-controls="owner-name representative-name location contact-details" aria-expanded="false">Show owner and contact information</button>
+      </section>
     </main>
   </body>
 </html>
