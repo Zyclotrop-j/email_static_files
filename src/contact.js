@@ -7,15 +7,26 @@ function initializeContactPage() {
     const locationDetails = document.querySelector("#location");
     const contactDetails = document.querySelector("#contact-details");
     const revealOwnerButton = document.querySelector("#reveal-owner");
-    // Weak obfusication - all not secret, but keeps basic spammers and data harwesters out
+    // Client-side obfuscation is only a deterrent; page visitors can still recover this information.
     const encodedOwnerName = "SmFubmV"+String.fromCharCode(122)+"IE1pbmdyYW0=";
     const encodedEmailAddress = "Y29udGF"+"jdEBqYW5u"+String.fromCharCode(122).toUpperCase()+"XMub"+"WluZ3JhbS5uZXQ=";
     const encodedLocation = String.fromCharCode(81)+"UNULCBB"+"dXN0cmFsaWE=";
+    const humanActivityEvents = ["pointermove", "pointerdown", "touchstart", "keydown", "wheel"];
+    let revealTimer;
+
+    function stopListeningForHumanActivity() {
+      for (const eventName of humanActivityEvents) {
+        document.removeEventListener(eventName, startRevealAfterHumanActivity);
+      }
+    }
 
     function revealOwner() {
       if (!ownerName.hidden) {
         return;
       }
+
+      stopListeningForHumanActivity();
+      window.clearTimeout(revealTimer);
 
       const name = atob(encodedOwnerName);
       const email = atob(encodedEmailAddress);
@@ -38,11 +49,26 @@ function initializeContactPage() {
       revealOwnerButton.textContent = "Owner and contact information shown";
       revealOwnerButton.disabled = true;
       revealOwnerButton.setAttribute("aria-expanded", "true");
+      revealOwnerButton.hidden = true;
     }
 
-    revealOwnerButton.addEventListener("click", revealOwner);
-    document.addEventListener("pointermove", revealOwner, { once: true });
-    window.setTimeout(revealOwner, 2500);
+    function startRevealAfterHumanActivity(event) {
+      if (!event.isTrusted || !ownerName.hidden || revealTimer !== undefined) {
+        return;
+      }
+
+      stopListeningForHumanActivity();
+      revealTimer = window.setTimeout(revealOwner, 2500);
+    }
+
+    revealOwnerButton.addEventListener("click", (event) => {
+      if (event.isTrusted) {
+        revealOwner();
+      }
+    });
+    for (const eventName of humanActivityEvents) {
+      document.addEventListener(eventName, startRevealAfterHumanActivity, { passive: true });
+    }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
